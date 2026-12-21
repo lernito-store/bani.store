@@ -1,0 +1,3 @@
+[build]
+  base = "bani-shop-stage7"
+  publish = "public"

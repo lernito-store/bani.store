@@ -1,0 +1,29 @@
+BANI SHOP — STAGE 8 REPORT
+==========================
+
+Implemented:
+- Frontend API bridge added to the storefront.
+- Same-origin API access enabled in the Content Security Policy.
+- Active products, prices and stock are loaded from GET /api/products.
+- Coupon and checkout quotes are requested from POST /api/checkout/quote.
+- Order creation is sent to POST /api/orders.
+- Frontend displays the server order identifier.
+- Payment remains unpaid; no payment gateway is called.
+- Original Stage 7 HTML retained under legacy/.
+
+Important deployment/data prerequisites:
+- Product table must be populated.
+- products.sku must exactly match the legacy product id (C.P[].id).
+- Serve public/index.html from the same origin as the Express API.
+- Configure DATABASE_URL and initialize PostgreSQL.
+
+Validation:
+- JavaScript syntax check: passed (server modules and both inline HTML scripts).
+- Live database/browser integration: not run (no configured database or credentials).
+- Production deployment: not performed.
+- Real payment: disabled.
+
+Known remaining work:
+- Admin authentication and catalog/coupon management.
+- Production HTTPS, backups, monitoring and security review.
+- Stage 9: payment gateway integration only after provider credentials and merchant approval.

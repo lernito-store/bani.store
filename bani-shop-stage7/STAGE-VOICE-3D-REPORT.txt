@@ -1,0 +1,27 @@
+BANI SHOP - VOICE AND 3D COMPLETION REPORT
+
+Implemented:
+- Persian speech transcription endpoint: POST /api/assistant/transcribe.
+- Persian text-to-speech endpoint: POST /api/assistant/speech.
+- Server-side API key only; no key is exposed to browser code.
+- Audio upload MIME allowlist, 10 MB limit, request rate limiting, validation and provider error handling.
+- Browser microphone recording UI, transcript insertion into chat, response playback control and accessible status messages.
+- Product 3D showroom fed from active database products and local GLB/USDZ model paths.
+- GLB rotate/zoom viewer and AR modes via model-viewer; USDZ-only products are clearly identified.
+- Honest empty state when product model assets are missing.
+- Windows PowerShell setup documentation and static release checks.
+
+Dependencies/config:
+- Added multer dependency.
+- Added OPENAI_TRANSCRIPTION_MODEL, OPENAI_TTS_MODEL, OPENAI_TTS_VOICE settings.
+- Microphone permission enabled in the server Permissions-Policy.
+
+Not supplied / not live-tested:
+- No OpenAI API key was supplied.
+- No production PostgreSQL credentials/database were supplied.
+- No real GLB/USDZ product models were present in the original archive.
+- Payment gateway remains unimplemented/unconnected.
+- Live microphone, speech-provider, database and device AR testing requires the user's real environment.
+
+Run checks with: npm test
+Run server with: npm start

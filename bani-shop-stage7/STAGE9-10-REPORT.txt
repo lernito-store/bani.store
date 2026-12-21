@@ -1,0 +1,24 @@
+BANI SHOP — STAGE 9 & 10 DELIVERY REPORT
+========================================
+
+Included:
+- Floating Persian storefront entry point: «چت با دستیار هوش مصنوعی».
+- Responsive chat panel connected to POST /api/assistant/chat.
+- Chat history is limited to the latest 8 messages in the browser request.
+- Server-side assistant endpoint uses the product catalog; the AI key remains server-side.
+- Stage 9 secure payment adapter requirements documented. No provider or credentials were supplied, so live payment is intentionally not activated.
+- Stage 10 static release-check script added (npm run check / npm test).
+- Deployment and live acceptance checklist documented.
+
+Checks:
+- Server JavaScript syntax checks are run by scripts/check.mjs.
+- Static HTML/API integration markers are checked.
+
+Not verified / still requires owner infrastructure:
+- Live PostgreSQL connection and production migrations/seeding.
+- Real AI provider response (requires OPENAI_API_KEY).
+- AR on supported physical devices with real GLB/USDZ product assets.
+- Payment provider integration and verified callback (requires provider selection and merchant credentials).
+- Production hosting, HTTPS, browser/device QA, backup and monitoring.
+
+Payment status remains unpaid until a real provider callback is verified server-side.

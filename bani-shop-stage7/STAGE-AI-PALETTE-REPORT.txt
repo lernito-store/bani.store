@@ -1,0 +1,35 @@
+BANI SHOP — AI PALETTE & ADMIN COLOR SETTINGS
+=============================================
+
+Changes
+-------
+1. The AI chat launcher now follows the shop's existing theme colors by default:
+   - primary shop color for launcher background
+   - automatically selected contrasting text color
+   - secondary shop color for the chat header
+2. Added separate AI color controls in Admin > Appearance / Site settings:
+   - AI chat button background
+   - AI chat button text
+   - AI chat window header
+3. Added a reset action to return the AI colors to the current shop palette.
+4. AI-specific color settings are saved with the existing bani_cfg settings.
+5. Updated the launcher label to: "چت با دستیار هوش مصنوعی".
+6. Scoped AI widget CSS to avoid collisions with the site's global header and button styles.
+
+Validation
+----------
+- Inline JavaScript syntax check: passed with Node.js --check.
+- ZIP archive creation: passed.
+- Browser visual testing: not performed in this environment.
+- AI provider credentials and live AI responses are not configured by this visual/theme change.
+
+How to use
+----------
+Open the admin panel, sign in, choose "ظاهر و تنظیمات سایت", then use
+"رنگ‌های اختصاصی دستیار هوش مصنوعی". Use the reset button to follow the
+current site palette again.
+
+Note
+----
+This package is based on the Bani-Shop (4).zip source provided in this chat.
+Keep a backup of your current project before replacing files.

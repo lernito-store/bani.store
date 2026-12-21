@@ -1,0 +1,25 @@
+BANI SHOP — STAGE 7 REPORT
+==========================
+
+Status: Backend/database foundation prepared (not deployed).
+
+Included:
+- Node.js / Express API scaffold
+- PostgreSQL schema for products, coupons, orders, order items and payment attempts
+- Server-side coupon calculation (percentage and fixed amount)
+- Server-side price lookup and stock validation
+- Transactional order creation and inventory decrement
+- Basic request validation, security headers, CORS allowlist and rate limiting
+- Health endpoint and setup documentation
+- Original uploaded HTML preserved under legacy/
+
+Important limitations:
+- Existing HTML has not been connected to this API.
+- Existing browser app stores data in localStorage.
+- No production database, hosting, domain, credentials or payment provider was supplied.
+- No real payment is initiated or marked successful.
+- Admin authentication and admin APIs are not implemented yet.
+
+Next:
+Stage 8 — connect the frontend to the backend, migrate product/order workflows,
+and validate end-to-end persistence. Keep payment disabled until Stage 9.

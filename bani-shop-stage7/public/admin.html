@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <meta name="robots" content="noindex,nofollow"><title>ورود امن مدیریت | بانی‌شاپ</title>
+  <link rel="stylesheet" href="/admin/admin.css"><script src="/admin/admin-console.js" defer></script>
+</head>
+<body class="console-body">
+  <header class="admin-top"><strong>مدیریت امن بانی‌شاپ</strong><a href="/">بازگشت به فروشگاه</a></header>
+  <main class="console-wrap">
+    <section id="loginPanel" class="login-card">
+      <h1>ورود مدیر</h1><p>برای دسترسی به سفارش‌ها و محصولات، وارد حساب مدیریت شوید.</p>
+      <form id="loginForm"><label>نام کاربری<input id="username" autocomplete="username" maxlength="80" required></label><label>رمز عبور<input id="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">ورود به پنل</button><p id="loginError" class="error" role="alert"></p></form>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="welcome"><div><h1>پنل مدیریت</h1><p id="whoami"></p></div><button id="logoutBtn" class="secondary">خروج امن</button></div>
+      <nav class="tabs"><button data-tab="products" class="active">محصولات</button><button data-tab="orders">سفارش‌ها</button><button data-tab="settings">تنظیمات ذخیره‌شده</button></nav>
+      <p id="status" class="status" role="status"></p>
+      <section id="productsTab" class="tab-panel">
+        <div class="section-head"><h2>مدیریت محصولات</h2><button id="newProductBtn" class="primary">افزودن محصول</button></div>
+        <form id="productForm" class="editor" hidden>
+          <h3 id="productFormTitle">محصول جدید</h3><input type="hidden" id="productId">
+          <div class="form-grid">
+            <label>برند<input id="pBrand" maxlength="80" required></label><label>نام محصول<input id="pName" maxlength="160" required></label>
+            <label>SKU (اختیاری)<input id="pSku" maxlength="80"></label><label>دسته‌بندی<select id="pCategory"><option value="fridge">یخچال</option><option value="washer">لباسشویی</option><option value="dish">ظرفشویی</option><option value="stove">اجاق گاز</option><option value="micro">مایکروفر</option><option value="tv">تلویزیون</option><option value="vac">جاروبرقی</option><option value="oven">فر</option></select></label><label>قیمت به تومان<input id="pPrice" type="number" min="0" step="1" required></label>
+            <label>موجودی (خالی = نامشخص)<input id="pStock" type="number" min="0" step="1"></label><label>وضعیت<select id="pStatus"><option value="hidden">مخفی</option><option value="active">فعال</option><option value="out_of_stock">ناموجود</option></select></label>
+            <label class="wide">نشانی تصویر (URL)<input id="pImage" type="url" maxlength="2000" placeholder="https://..."></label>
+            <label class="wide">توضیحات<textarea id="pDescription" rows="3" maxlength="3000"></textarea></label>
+            <label class="wide">نشانی مدل سه‌بعدی GLB (اختیاری)<input id="pGlb" type="url" maxlength="2000"></label><label class="wide">نشانی مدل USDZ (اختیاری)<input id="pUsdz" type="url" maxlength="2000"></label>
+          </div><div class="actions"><button class="primary" type="submit">ذخیره محصول</button><button id="cancelProduct" class="secondary" type="button">انصراف</button></div>
+        </form><div id="productList" class="data-list"></div>
+      </section>
+      <section id="ordersTab" class="tab-panel" hidden><div class="section-head"><h2>سفارش‌ها</h2><button id="refreshOrders" class="secondary">به‌روزرسانی</button></div><div id="orderList" class="data-list"></div></section>
+      <section id="settingsTab" class="tab-panel" hidden><h2>تنظیمات ذخیره‌شده در Neon</h2><p>این بخش برای نگهداری تنظیمات JSON سمت سرور است. تغییر این مقادیر به‌تنهایی ظاهر فروشگاه را تغییر نمی‌دهد؛ اتصال تنظیمات به رابط فروشگاه مرحلهٔ جداگانه‌ای است.</p><form id="settingsForm" class="editor"><label>کلید تنظیم<input id="settingKey" maxlength="60" pattern="[A-Za-z0-9_-]+" required placeholder="مثلاً store_notice"></label><label>مقدار JSON<textarea id="settingValue" rows="5" required>{"enabled":true}</textarea></label><button class="primary" type="submit">ذخیره تنظیم</button></form><pre id="settingsList" class="settings-list"></pre></section>
+    </section>
+  </main>
+</body></html>

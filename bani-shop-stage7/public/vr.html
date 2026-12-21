@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src blob:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151923">
+  <title>فروشگاه مجازی بانی | تجربه سه‌بعدی و VR</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10141d;color:#f7f8fc;font-family:Tahoma,"Segoe UI",sans-serif}#scene{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}.top{position:fixed;z-index:3;inset:14px 14px auto;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}.top>*{pointer-events:auto}.brand,.actions button,.actions a{border:1px solid #ffffff28;background:#141b27dd;color:#fff;border-radius:12px;padding:10px 14px;text-decoration:none;font:inherit;backdrop-filter:blur(12px)}.brand{font-weight:800}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{cursor:pointer}.panel{position:fixed;z-index:3;inset-inline-start:14px;top:78px;bottom:14px;width:min(330px,calc(100vw - 28px));display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid #ffffff26;border-radius:16px;background:#121a27df;backdrop-filter:blur(14px);overflow:auto}.panel h1{font-size:1.05rem;margin:0}.muted{color:#b7c1d2;font-size:.82rem;line-height:1.8}.products{display:grid;gap:8px}.product{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:right;border:1px solid #ffffff24;background:#ffffff0b;color:#fff;border-radius:12px;padding:10px;cursor:pointer;font:inherit}.product:disabled{opacity:.5;cursor:not-allowed}.product strong{display:block;font-size:.86rem}.product small{display:block;color:#b7c1d2;margin-top:4px}.status{border-top:1px solid #ffffff20;padding-top:10px;color:#d8e1ee;font-size:.78rem;line-height:1.8}.hint{position:fixed;z-index:2;bottom:16px;inset-inline-end:16px;max-width:min(440px,calc(100vw - 370px));padding:10px 14px;border:1px solid #ffffff22;border-radius:12px;background:#121a27cc;color:#dbe3ef;font-size:.78rem;line-height:1.8}.hidden{display:none!important}#vrButton{display:inline-flex;align-items:center;gap:6px}#vrButton button{font:inherit!important;border:1px solid #ffffff28!important;border-radius:12px!important;background:#b5283b!important;color:#fff!important;padding:10px 14px!important;cursor:pointer!important}@media(max-width:650px){.panel{top:auto;bottom:12px;inset-inline:12px;width:auto;max-height:42vh}.hint{display:none}.top{inset:10px 10px auto}.brand{font-size:.82rem;padding:9px}.actions button,.actions a{font-size:.8rem;padding:9px}}
+  </style>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <div id="scene" aria-label="محیط سه‌بعدی فروشگاه بانی"></div>
+  <header class="top"><div class="brand">بانی‌شاپ | فروشگاه مجازی</div><nav class="actions"><span id="vrButton"></span><a href="/" aria-label="بازگشت به فروشگاه">بازگشت به فروشگاه</a><button id="resetView" type="button">نمای اولیه</button></nav></header>
+  <aside class="panel"><h1>در فروشگاه سه‌بعدی قدم بزنید</h1><p class="muted">در رایانه با ماوس محیط را بچرخانید و با اسکرول نزدیک یا دور شوید. در هدست سازگار، دکمه ورود به VR را بزنید. روی نام محصول بزنید تا دوربین به آن نزدیک شود.</p><div id="products" class="products"><p class="muted">در حال دریافت کاتالوگ…</p></div><div id="status" class="status" role="status" aria-live="polite">در حال آماده‌سازی فروشگاه…</div></aside>
+  <div class="hint">برای تجربه VR به هدست سازگار و مرورگر دارای WebXR نیاز است. ورود VR معمولاً فقط روی HTTPS یا localhost فعال می‌شود. مدل‌های واقعی محصولات باید به‌صورت GLB در سرور ثبت شده باشند.</div>
+  <script type="module" src="/vr.js"></script>
+</body>
+</html>

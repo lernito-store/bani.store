@@ -1,0 +1,27 @@
+BANI SHOP — ADMIN ENTRY + LOAD TEST HARNESS
+
+1) Added public/admin.html as a separate responsive admin entry page.
+2) Added /admin route in Express. The admin entry loads the existing legacy admin UI in a same-origin iframe to preserve its current dependencies.
+3) Important limitation: the admin UI logic is still in public/index.html; legacy authentication is client-side/demo and data uses localStorage. This is not production-grade server-side admin authentication. The warning is shown in the new admin entry page.
+4) Added k6 read-only load test: tests/load/bani-shop.js. It checks /api/products and /api/health, does not submit orders or mutate inventory.
+5) Added LOAD-TEST.fa.md with Windows instructions, staged concurrency guidance and a 10,000,000 VU configuration.
+6) Added static checks for admin entry, route and load-test artifacts.
+
+Validation performed:
+- node --check src/server.js: PASS
+- node --check scripts/check.mjs: PASS
+- node --check tests/load/bani-shop.js: PASS
+- npm test equivalent (node scripts/check.mjs): PASS
+
+Not performed:
+- No live k6 run (k6 is not installed in this environment).
+- No 10,000,000-user test. This requires distributed load generators and an authorized staging/production environment.
+- No production capacity claim is made.
+
+STAGE THEME-SPLIT UPDATE
+- Added separate admin shell assets: public/admin/admin.css and public/admin/admin.js.
+- Added a shared theme bridge at public/assets/theme-sync.js.
+- Storefront has its own theme picker; the admin shell has a separate theme picker.
+- Both controls persist the same bani_cfg palette and synchronize same-origin tabs/iframe via localStorage storage events.
+- The order/product management browser logic was moved into public/admin/admin-app.js and is loaded on demand by public/admin/admin-loader.js. It remains coupled to shared same-origin browser state/helpers inside the iframe and is not a replacement for authenticated server-side admin APIs.
+- Static checks cover the new files. Cross-browser and multi-device behavior still needs a live browser test.

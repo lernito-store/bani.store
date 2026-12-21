@@ -1,0 +1,11 @@
+BANI SHOP – AI PALETTE FIX
+
+Fixed issues:
+1. Removed the duplicate legacy AI launcher and chat panel that created overlapping text/buttons and duplicate DOM IDs.
+2. Kept a single dynamically-created AI launcher and chat panel.
+3. Connected launcher background/text colors to the admin AI palette settings (--ai-bg, --ai-text).
+4. Connected chat header background/text colors to the admin AI palette settings (--ai-head, --ai-head-text).
+5. Default values continue to follow the store palette when no AI-specific colors are selected.
+
+Important: Hard refresh the browser (Ctrl+F5) after replacing the project files.
+Browser visual testing has not been performed in this environment.

@@ -1,0 +1,24 @@
+BANI SHOP — STAGE 8.1 REPORT
+Date: 2026-12-13
+
+ADDED
+1. Persian floating shopping assistant UI.
+2. Server endpoint POST /api/assistant/chat with request validation and per-IP rate limit.
+3. Optional OpenAI-compatible model connection; secret remains server-side.
+4. Catalog-grounded fallback search when no AI key is configured; it does not claim to be generative AI.
+5. Product AR panel powered by model-viewer, including WebXR / Scene Viewer / Quick Look modes.
+6. PostgreSQL columns model_glb_url and model_usdz_url, with idempotent schema migration.
+7. Model paths restricted in the storefront to same-origin /assets/models/ paths.
+
+CHECKS
+- Server JavaScript syntax: checked separately.
+- Inline JavaScript syntax: checked separately.
+- Database migration: reviewed for idempotence; not run against a live PostgreSQL instance.
+- AI provider: not connected because no API key was supplied.
+- AR rendering: UI and integration prepared; actual product models were not supplied, so real product AR is not yet available.
+- Production deployment / real-device testing: not performed.
+
+REQUIRED BEFORE FULL ACTIVATION
+- Set OPENAI_API_KEY on the server (never in browser code).
+- Add real licensed GLB/USDZ files under public/assets/models and update product rows.
+- Deploy over HTTPS and test on supported mobile devices.
